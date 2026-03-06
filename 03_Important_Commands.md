@@ -15,6 +15,18 @@ Terraform follows a standard lifecycle for managing infrastructure:
 
 Let's break down the essential commands used in your daily operations.
 
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Code: Write HCL
+    Code --> Init: terraform init
+    Init --> Plan: terraform plan
+    Plan --> Apply: terraform apply
+    Apply --> Code: Iterate
+    Apply --> Destroy: terraform destroy
+    Destroy --> [*]
+```
+
 ---
 
 ## 1️⃣ `terraform init` (The Setup)

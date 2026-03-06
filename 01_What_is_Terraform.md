@@ -32,6 +32,13 @@ Terraform uses two main components:
 1. **Terraform Core**: Reads the configuration files (`.tf`) and the state file, then builds a "dependency graph" and a plan of execution.
 2. **Terraform Providers**: Plugins (like the AWS provider) that actually communicate with the target cloud API to create, update, or delete resources.
 
+```mermaid
+graph LR
+    Code["Your Code (.tf)"] -->|Reads Config| Core{"Terraform Core"}
+    Core -->|Dependency Graph| Provider["AWS/Azure Provider"]
+    Provider -->|API Calls| Cloud["Cloud Infrastructure"]
+```
+
 `[ Your Code ] --> [ Terraform Core ] --> [ AWS/Azure Providers ] --> [ Cloud APIs ]`
 
 ---

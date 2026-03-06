@@ -83,3 +83,27 @@ my-project/
 ├── terraform.tfvars            # Sensitive/Environment specific values
 └── terraform.tfstate           # (Auto-generated) The current state
 ```
+
+### 📊 Visualizing the Relationships
+
+```mermaid
+graph TD
+    subgraph Configuration
+        main["main.tf"]
+        vars["variables.tf"]
+        outputs["outputs.tf"]
+        providers["providers.tf"]
+    end
+    
+    tfvars["terraform.tfvars"] -.->|Injects Values| vars
+    vars -->|Used By| main
+    main -->|Produces| outputs
+    
+    subgraph Engine & State
+        state[("terraform.tfstate")]
+        plugins["/.terraform/"]
+    end
+    
+    main -.->|Tracked By| state
+    providers -->|Downloads| plugins
+```

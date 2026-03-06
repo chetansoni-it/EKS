@@ -16,6 +16,41 @@ When creating EKS via the AWS Management Console, a lot of magic happens in the 
 
 This is why a robust EKS cluster requires approximately **41 to 43 distinct AWS resources**.
 
+```mermaid
+graph TB
+    subgraph AWS Account
+        IAM["IAM Roles & Policies"]
+        
+        subgraph VPC [Custom VPC Infrastructure]
+            IGW["Internet Gateway"]
+            NAT["NAT Gateway"]
+            
+            subgraph Public Subnets
+                PubSub["Public Subnet (ALB, NAT)"]
+            end
+            
+            subgraph Private Subnets
+                PrivSub["Private Subnet"]
+                Nodes["EKS Node Group (Worker Nodes)"]
+                PrivSub --- Nodes
+            end
+            
+            IGW --- PubSub
+            PubSub --- NAT
+            NAT --- PrivSub
+        end
+        
+        subgraph EKS [Amazon EKS]
+            CP(("Managed Control Plane"))
+            Addons["CoreDNS, VPC CNI, Kube-Proxy"]
+        end
+        
+        CP <-->|Secured via Security Groups| Nodes
+        IAM -.->|Permissions| CP
+        IAM -.->|Permissions| Nodes
+    end
+```
+
 ---
 
 ## 🤔 Why so many resources? (The 40+ Breakdown)
