@@ -96,7 +96,7 @@ output "load_balancer_ip" {
 
 ### 📝 Example: Waiting for an IAM Role Policy
 ```hcl
-resource "aws_eks_node_group" "private_nodes" {
+    resource "aws_eks_node_group" "private_nodes" {
   cluster_name    = aws_eks_cluster.eks_cluster.name
   node_group_name = "private-nodes"
   node_role_arn   = aws_iam_role.nodes.arn
@@ -117,14 +117,14 @@ resource "aws_eks_node_group" "private_nodes" {
 
 ```mermaid
 graph TD
+    classDef default fill:#1e1e1e,stroke:#cccccc,stroke-width:2px,color:#ffffff
+    classDef highlight fill:#2A5D84,stroke:#5DA5D9,stroke-width:2px,color:#ffffff
+    
     Data[data block] -->|Reads existing state/info| Resource[resource block]
     Provider[provider block] -.->|Authenticates| Resource
     Provider -.->|Authenticates| Data
     Resource -->|Creates new infra & pushes to| Output[output block]
     Resource2[resource block] -.->|Waits for via depends_on| Resource
     
-    style Provider fill:#f9f,stroke:#333
-    style Resource fill:#bbf,stroke:#333
-    style Data fill:#bfb,stroke:#333
-    style Output fill:#fbf,stroke:#333
+    class Provider,Data,Resource,Resource2,Output highlight
 ```
